@@ -5,8 +5,7 @@ import authRoute from './routes/auth.route.js'
 import userRoute from './routes/user.route.js'
 import { connectDB } from './configs/db.js'
 import messageRoute  from './routes/message.route.js'
-
-const app = express()
+import { app, server } from './socket/socket.js'
 
 
 app.use(express.json())
@@ -24,7 +23,7 @@ app.use('/api/users',userRoute)
 
 
 
-app.listen(ENV.PORT,() => {
+server.listen(ENV.PORT,() => {
     connectDB()
     console.log(`Server up and running on PORT ${ENV.PORT}`)
 })

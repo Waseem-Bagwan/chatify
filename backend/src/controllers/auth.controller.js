@@ -44,6 +44,9 @@ export const signup = async (req,res) => {
 
         const genderBasePic = gender === 'male' ? boyProfilePic : girlProfilePic
 
+        // const girlProfilePics = `https://avatar.iran.liara.run/public/${gender}?username=${username}`
+
+
         const saltRound = await bcryptjs.genSalt(10)
         const hashedPassword = await bcryptjs.hash(password,saltRound) 
 
@@ -105,9 +108,10 @@ export const login = async (req,res) => {
         res.status(201).json({
             success: true,
             message: "Successfully login",
-            user: {
-                username: user.username
-            }
+            _id: user._id,
+			fullName: user.fullName,
+			username: user.username,
+			profilePic: user.profilePic,    
         })
     } catch (error) {
         console.log(`Error in login controller: ${error}`)
@@ -134,6 +138,7 @@ export const logout = async (req,res) => {
         res.status(200).json({
             message: "successfully logout "
         })
+        
     } catch (error) {
         console.log(`Error in logout controller: ${error}`)
         res.status(500).json({
